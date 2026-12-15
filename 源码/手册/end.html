@@ -1,0 +1,52 @@
+<script>(async()=>{
+ 'use strict';
+ try{
+  if(!window.DecompressionStream) throw Error('\u8bf7\u7528\u65b0\u7248 Chrome \u6216 Edge \u6253\u5f00\u6b64\u6587\u4ef6\u3002');
+  const raw=document.getElementById('archive');
+  let source=raw.textContent;
+  const code=new Uint8Array(65536),decoder=new TextDecoder('windows-1252');
+  const abc=decoder.decode(Uint8Array.from({length:256},(_,i)=>i));
+  for(let i=0;i<256;i++)code[abc.charCodeAt(i)]=i;
+  const bytes=new Uint8Array(19089439);let offset=0;
+  for(let i=0;i<source.length;i++){
+   const x=source.charCodeAt(i);
+   bytes[offset++]=x===27?source.charCodeAt(++i)-64:(x<=255?x:code[x]);
+  }
+  raw.remove();source=null;
+  if(offset!==bytes.length)throw Error('\u6587\u4ef6\u4e0d\u5b8c\u6574\uff0c\u8bf7\u91cd\u65b0\u590d\u5236\u3002');
+  const unzip=chunk=>new Response(new Blob([chunk]).stream().pipeThrough(new DecompressionStream('gzip')));
+  const head=227235;
+  const {files,texts}=await unzip(bytes.subarray(0,head)).json();
+  const urls=new Map();
+  function part(k){
+    const rec=files[k]; if(!rec)throw Error('\u672a\u627e\u5230\u624b\u518c\u8d44\u6e90 '+k);
+    return bytes.subarray(head+rec[0],head+rec[0]+rec[1]);
+  }
+  function url(k){
+   const key=files[k]?.[0]??k;
+   if(!urls.has(key)){
+    const chunk=Object.hasOwn(texts,k)?texts[k]:part(k);
+    const type=files[k]?.[2]||(k.endsWith('.css')?'text/css':'text/javascript')+';charset=utf-8';
+    urls.set(key,URL.createObjectURL(new Blob([chunk],{type})));
+   }
+   return urls.get(key);
+  }
+  function page(k){
+   return texts[k].replace(/@@([^@]+)@@/g,(_,path)=>url(path));
+  }
+  window.SSYXBook={url,page,load:k=>unzip(part('data/'+k)).json()};
+  document.getElementById('bookstyle').textContent=texts['book.css'];
+  document.querySelector('link[rel="icon"]').href=url('art/ledger.png');
+  document.querySelector('.seal img').src=url('art/ledger.png');
+  document.documentElement.classList.remove('pending');
+  for(const k of ['chapters.js','book.js']){
+    const el=document.createElement('script');el.textContent=texts[k];document.body.append(el);
+  }
+  document.getElementById('loader').remove();
+ }catch(err){
+  console.error(err);
+  document.documentElement.classList.add('pending');
+  document.getElementById('loader').textContent='\u65e0\u6cd5\u8f7d\u5165\u8f7b\u91cf\u624b\u518c\u3002'+err.message;
+ }
+})();
+</script></body></html>

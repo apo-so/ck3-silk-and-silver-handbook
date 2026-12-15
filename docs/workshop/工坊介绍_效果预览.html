@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>丝绸与白银研学工具包交互式玩家手册 · 工坊介绍预览</title>
+  <style>html,body{margin:0;min-height:100%;background:#192b3b}html{scroll-padding-top:18px}</style>
+  <style id="ck3-workshop-style">
+    #ck3-workshop-reader {
+      --wk-surface: #192b3b;
+      --wk-panel: #152431;
+      --wk-border: #354b5b;
+      --wk-ink: #c5d2db;
+      --wk-white: #edf3f7;
+      --wk-blue: #79c4ed;
+      --wk-quiet: #a5b7c4;
+      color-scheme: dark;
+      color: var(--wk-ink);
+      background: var(--wk-surface);
+      font: 400 15px/1.68 Arial, "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+    #ck3-workshop-reader *, #ck3-workshop-reader *::before { box-sizing: border-box; }
+    #ck3-workshop-reader .wk-width { max-width: 1066px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 54px); }
+    #ck3-workshop-reader .wk-bar { background: #18222d; border-bottom: 1px solid var(--wk-border); }
+    #ck3-workshop-reader .wk-bar-inner { display: flex; align-items: center; gap: 10px; min-height: 58px; padding-block: 12px; }
+    #ck3-workshop-reader .wk-game { color: var(--wk-white); font-size: 15px; }
+    #ck3-workshop-reader .wk-separator { color: #8296a5; }
+    #ck3-workshop-reader .wk-workshop { color: var(--wk-quiet); font-size: 14px; }
+    #ck3-workshop-reader .wk-preview { margin-inline-start: auto; font-size: 12px; color: var(--wk-quiet); white-space: nowrap; }
+    #ck3-workshop-reader .wk-layout {
+      display: grid; grid-template-columns: minmax(0, 690px) minmax(170px, 216px);
+      align-items: start; justify-content: space-between; gap: clamp(22px, 4vw, 48px);
+      padding-block: clamp(22px, 3.7vw, 42px) 54px;
+    }
+    #ck3-workshop-reader .wk-copy { min-width: 0; }
+    #ck3-workshop-reader .wk-copy h1 {
+      margin: 0 0 16px; padding: 0 0 15px; border-bottom: 1px solid var(--wk-border);
+      color: var(--wk-white); font: 500 clamp(23px, 2.8vw, 30px)/1.35 Arial, "Microsoft YaHei", sans-serif;
+      text-wrap: pretty;
+    }
+    #ck3-workshop-reader .wk-copy h2 {
+      margin: 30px 0 7px; padding: 0; color: var(--wk-blue);
+      font: 500 20px/1.45 Arial, "Microsoft YaHei", sans-serif;
+      scroll-margin-top: 16px;
+    }
+    #ck3-workshop-reader .wk-copy p { margin: 0 0 12px; color: var(--wk-ink); }
+    #ck3-workshop-reader .wk-copy strong { font-weight: 700; color: var(--wk-white); }
+    #ck3-workshop-reader .wk-copy ul { list-style: disc outside; padding: 0 0 0 23px; margin: 8px 0 15px; }
+    #ck3-workshop-reader .wk-copy li { display: list-item; margin: 0 0 7px; padding-inline-start: 2px; }
+    #ck3-workshop-reader .wk-copy li::marker { color: var(--wk-quiet); font-size: .82em; }
+    #ck3-workshop-reader .wk-copy a { color: #9ed2ec; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #63899d; }
+    #ck3-workshop-reader .wk-copy a:hover { color: #fff; text-decoration-color: currentColor; }
+    #ck3-workshop-reader a:focus-visible { outline: 2px solid #9dd7fa; outline-offset: 3px; }
+    #ck3-workshop-reader .wk-copy .wk-version { border-top: 1px solid var(--wk-border); margin: 22px 0 0; padding-top: 12px; font-size: 13px; }
+    #ck3-workshop-reader .wk-directory { position: sticky; top: 18px; padding: 13px 16px 15px; background: var(--wk-panel); align-self: start; }
+    #ck3-workshop-reader .wk-directory-label { margin: 0 0 5px; padding-bottom: 8px; border-bottom: 1px solid var(--wk-border); color: var(--wk-quiet); font-size: 13px; font-weight: 500; }
+    #ck3-workshop-reader .wk-directory ol { list-style: none; margin: 0; padding: 0; }
+    #ck3-workshop-reader .wk-directory li { margin: 0; padding: 0; }
+    #ck3-workshop-reader .wk-directory a { display: block; padding: 6px 0; color: #bad3e2; text-decoration: none; font-size: 13px; line-height: 1.55; text-wrap: balance; }
+    #ck3-workshop-reader .wk-directory a:hover { color: var(--wk-white); text-decoration: underline; }
+    @media (max-width: 790px) {
+      #ck3-workshop-reader .wk-layout { display: block; }
+      #ck3-workshop-reader .wk-directory { display: none; }
+      #ck3-workshop-reader .wk-copy { max-width: 690px; margin: 0 auto; }
+    }
+    @media (max-width: 460px) {
+      #ck3-workshop-reader .wk-bar-inner { min-height: 47px; gap: 7px; }
+      #ck3-workshop-reader .wk-game { font-size: 14px; }
+      #ck3-workshop-reader .wk-copy h2 { font-size: 18px; margin-top: 24px; }
+      #ck3-workshop-reader .wk-copy ul { padding-inline-start: 19px; }
+    }
+    @media print {
+      #ck3-workshop-reader { color-scheme: light; --wk-surface: #fff; --wk-ink: #202830; --wk-white: #111; --wk-blue: #104866; --wk-border: #a3b1b9; background: #fff; }
+      #ck3-workshop-reader .wk-bar, #ck3-workshop-reader .wk-directory { display:none; }
+      #ck3-workshop-reader .wk-layout { display:block; margin:0; padding:0; }
+      #ck3-workshop-reader .wk-copy a { color:#104866; }
+    }
+  </style>
+</head>
+<body>
+  <div id="ck3-workshop-reader" lang="zh-CN">
+    <header class="wk-bar">
+      <div class="wk-width wk-bar-inner"><span class="wk-game">Crusader Kings III</span><span class="wk-separator" aria-hidden="true">›</span><span class="wk-workshop">创意工坊</span><span class="wk-preview">介绍预览</span></div>
+    </header>
+    <div class="wk-width wk-layout">
+      <main><article class="wk-copy" id="ck3-workshop-copy" aria-labelledby="ck3-workshop-title"><h1 id="ck3-workshop-title">丝绸与白银研学工具包交互式玩家手册</h1>
+<p><a href="https://37pw2uiiomfdx9dqqie.traesite.cn/" target="_blank" rel="noopener noreferrer">打开在线手册</a>　｜　<strong>订阅本条目下载离线版</strong></p>
+<p>《丝绸与白银》更新后，我第一次点开城堡，想弄清楚升一级能多出什么。看着看着，又顺着建筑需要的货物查到了市场。等我翻回城堡，已经忘了刚才想比较哪两个数。</p>
+<p>所以我把《丝绸与白银研学工具包》的五个页面放进了这本手册。你可以一边看说明，一边在中间的观窗里试。点一下城堡的等级，看效果怎么变。给市场补一批木料，再把委托撤回来，看看哪几个数字跟着变了。</p>
+<p><strong>不用启动游戏，也不用安装研学工具包。手册只改变练习样本，不读取、不修改你的存档。</strong></p>
+<h2 id="ck3-workshop-section-1">1.0.0 首发｜打开首页就能动手</h2>
+<p>这次首发收录了五页可操作的练习、分章说明和游戏实机对照图。在线和离线都能用。</p>
+<p>在电脑上，左边选章节，中间操作，右边看步骤。手机上点左上角的目录选章，左右滑动观窗查看。换章时，观窗会跟着切换。看到一半想去别页查个数，直接点观窗里的分页，正在读的那一段会留在原处。</p>
+<p>想看清按钮，点「放大观窗」。忘了某样货物在哪儿，用「查手册」搜名字。想从头再试，点「重置演练」。</p>
+<h2 id="ck3-workshop-section-2">在线打开，或订阅离线版</h2>
+<p><strong>在线用</strong>　点开头的链接，浏览器里就能练习。第一次打开要加载观窗里的图片和控件，正文可能先出现。</p>
+<p><strong>离线用</strong>　订阅后等 Steam 下载完成。手册不用在启动器里启用。</p>
+<ol>
+<li>在 Steam 库中右键《十字军之王 III》，选「管理」里的「浏览本地文件」。</li>
+<li>从游戏文件夹返回上两级到 steamapps，再依次打开 workshop、content、1158310。</li>
+<li>搜索「丝绸与白银研学工具包交互式玩家手册.html」，用新版 Edge 或 Chrome 打开。</li>
+</ol>
+<p>也可以把这一个 HTML 文件复制到桌面，断网照常使用。Steam 会更新订阅目录里的原件，桌面上的副本需要自己重新复制。</p>
+<h2 id="ck3-workshop-section-3">第一次练习，先补威尼斯缺的 20 份木料</h2>
+<ol>
+<li>从目录打开「市场供需」，选威尼斯，再点木料。当地需要 80 份，已经进口 60 份，还缺 20 份。</li>
+<li>点「调入 · 缺口 20」。再看一眼需求栏，进口变成 80，缺口归零。</li>
+<li>点「只撤当前市场委托」。进口回到 60，缺口又变成 20。</li>
+</ol>
+<p>现在试试「满足市场需求」，看看还有哪些货物没补齐。换到自己的存档，能补多少还取决于货源、商会和商路。</p>
+<h2 id="ck3-workshop-section-4">再试试另外四页</h2>
+<ul>
+<li><strong>地产建设</strong>　威尼斯城堡已经建到 3 级。点数字 2，比较「已建」和「当前预览」。再点向下箭头，看看附属建筑槽有何变化。</li>
+<li><strong>庄园建设</strong>　在雅典选「空地 4」，点花园，再点「建造」。室外地块用量会从 3/5 变成 4/5，第五块仍然空着。</li>
+<li><strong>商会管理</strong>　点工匠看看加成，当前宗旨仍是贸易商。再点「速切」，对照哪一栏变了。</li>
+<li><strong>共和国</strong>　把现行法从禁止驱逐改为无限制驱逐，看看议会表决的原案是否仍为依法驱逐。</li>
+</ul>
+<h2 id="ck3-workshop-section-5">想在自己的存档里试？</h2>
+<p>请在 <a href="https://steamcommunity.com/profiles/76561198854290129/myworkshopfiles?appid=1158310" target="_blank" rel="noopener noreferrer">我的 CK3 自制 Mod</a> 里找<strong>《丝绸与白银研学工具包》</strong>。启用游戏内工具包后，在「决议」的「重要决议」里选「丝绸与白银研学工具包」，点「打开研学窗口」。</p>
+<p>两件作品能单独使用，也可以把手册放在旁边对照。手册里的练习不会传到游戏。游戏内建造、调货和改法会改变当前这一局，建议先另存一份。</p>
+<h2 id="ck3-workshop-section-6">这本手册是怎么做的？</h2>
+<p>我用自己的 <a href="https://github.com/apo-so/guanchuang" target="_blank" rel="noopener noreferrer">「观窗」工程</a> 把研学工具包的五页界面做成了可操作的练习。各章还收录了游戏实机图，方便对照。练习和实机图可能用到不同的地产或庄园，比较数字前先看清名称。</p>
+<p><strong>作者　apo-so</strong><br>
+本手册为非官方免费作品，游戏界面与图像素材归原权利人所有。</p>
+<p>如果说明和画面对不上，欢迎在评论区留言或进群交流。告诉我用的是网页版还是离线版、读到哪一章、点了哪一步，最好再带一张截图。</p>
+<p><strong>反馈群 QQ 108936531</strong></p>
+<p class="wk-version"><strong>版本 1.0.0｜CK3 1.21.1｜简体中文</strong></p></article></main>
+      <nav class="wk-directory" aria-label="本页目录"><p class="wk-directory-label">本页目录</p><ol id="ck3-workshop-contents"><li><a href="#ck3-workshop-section-1">1.0.0 首发｜打开首页就能动手</a></li><li><a href="#ck3-workshop-section-2">在线打开，或订阅离线版</a></li><li><a href="#ck3-workshop-section-3">第一次练习，先补威尼斯缺的 20 份木料</a></li><li><a href="#ck3-workshop-section-4">再试试另外四页</a></li><li><a href="#ck3-workshop-section-5">想在自己的存档里试？</a></li><li><a href="#ck3-workshop-section-6">这本手册是怎么做的？</a></li></ol></nav>
+    </div>
+  </div>
+</body>
+</html>

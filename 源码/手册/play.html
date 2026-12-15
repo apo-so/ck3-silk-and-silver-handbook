@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><script>window.SSYXBook=parent.SSYXBook;</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>丝绸与白银研学工具包交互式玩家手册 · 操作样本</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#15171c;color:#e9dec7;font:15px/1.45 system-ui,"Microsoft YaHei",sans-serif}header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 16px;background:#232529;border-bottom:1px solid #76634a}header strong{color:#f1d7a5}button,a{color:#f3e8cf}button{background:#352a22;border:1px solid #826e50;border-radius:3px;padding:3px 12px;cursor:pointer}iframe{width:100%;min-height:0;flex:1;border:0}#notice{color:#decaa3}small{color:#d0c3aa}
+/* Status messages never resize the game viewport. */
+header{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:3px 14px}
+header small{display:none}
+#notice{grid-column:1/-1;height:21px;font-size:14px}
+#context,#notice{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#notice:empty::before{content:"研学观窗 · 离线试用";color:#c1b8a6}
+@media(max-width:620px){header{padding:6px;gap:3px 7px;font-size:13px}header strong{display:none}header{grid-template-columns:minmax(0,1fr) auto auto}}
+header{order:2;font-size:13px;padding:4px 9px;display:flex;flex-wrap:nowrap;gap:8px;border-top:1px solid #746042}
+header>*{display:none}#notice,#context{display:block;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#context{max-width:42%;color:#bdb7a5}#notice{flex:1}
+@media(max-width:750px){#context{display:none}}
+
+#restart{margin:auto;font-size:17px;padding:12px 22px}iframe[hidden]{display:none}
+#stage{position:relative;flex:1;overflow:auto;min-height:0}#native{height:100%;display:block}
+#native[hidden],#stage[hidden]{display:none}
+@media(max-width:590px),(max-height:408px){
+ #native{min-width:clamp(650px,132vh,895px);min-height:456px}
+ header{padding:2px 7px}#notice{font-size:12px;line-height:19px;height:19px}
+}
+</style><body><header><span id="context"></span><span id="notice" role="status" aria-live="polite"></span><button id="reset" hidden>恢复样本</button><span id="sample14"></span><span id="badge14"></span></header>
+<button type="button" id="restart" hidden>重新打开研学窗口</button><div id="stage"><iframe id="native" title="研学工具包五页交互"></iframe></div><script src="@@模拟事务.js@@"></script><script src="@@state.js@@"></script></body></html>
