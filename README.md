@@ -1,5 +1,7 @@
 # 丝绸与白银研学工具包交互式玩家手册
 
+[功能验收与对照图](verification/README.md) · [兼容性与已知限制](verification/README.md#兼容性与已知限制) · [构建与发布校验](verification/build.md)
+
 [在线体验](https://37pw2uiiomfdx9dqqie.traesite.cn/) · [下载离线单文件](https://github.com/apo-so/ck3-silk-and-silver-handbook/releases/download/v1.0.0/ck3-silk-and-silver-handbook-v1.0.0.html) · [全部下载件](https://github.com/apo-so/ck3-silk-and-silver-handbook/releases/tag/v1.0.0) · [游戏内工具包](https://github.com/apo-so/ck3-silk-and-silver-toolkit)
 
 ![手册中的城堡等级预览](docs/gallery/01_首页预览.jpg)

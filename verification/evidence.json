@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "algorithm": "SHA-256",
+  "sha256": {
+    "verification/actions.md": "73e2bd4346d609abf865f6453c722cdeeb6148689bbd57cf534d9889cbbb6ed8",
+    "verification/browser.json": "adc2748fba869d5c3c790ee138dde0463581b27e71bb03833c3b6ed0fcba450d",
+    "verification/build.json": "f22c6df1f5f8fbc873bca5f012b96e2ae581fb26f72c21fa957a8589d6607756",
+    "verification/build.md": "9687a1709bc63c5d3da5bee1c96dd324dfd80d0a8b05a0be19d75d42ae7f3d57",
+    "verification/check.py": "685e713697121b8bf6d40d1c156eb9bf66a4ed7a9493232cd6cc1bf809ed3ab6",
+    "verification/images/deadline.jpg": "c6053926ba3a53254138cfdb064931ee5530d5c22479bf81d82d4da5d1ed94dd",
+    "verification/images/downgrade.jpg": "fd00fb19ab99340e515a66ac0fc143fe46e54fb61d77b77d20a477c088a5540f",
+    "verification/images/law.jpg": "2cf3c0b8475fe140b7d527b1db552110042a57f3f254b10b14bef0b9cb0ea036",
+    "verification/images/narrow-after.jpg": "7d22538177fb42fb478046a661214e089d0a789aa9f0945ae06fde81588a6b10",
+    "verification/images/narrow-before.jpg": "c7a5ff5647759b0c08a630811cfb3df00b3006db40359f63f6c61b52bb31f27c",
+    "verification/images/narrow-garden.jpg": "385ecbb4242974226a22332e03b8eacfef51d77e5baee5fd5f95651198cc28cf",
+    "verification/images/narrow-home.jpg": "66e494e56f0d97c05a0b8056667aac90ec99b0882a40b3a8bfbf7ba179602edb",
+    "verification/images/preview.jpg": "08f870e32d0f64d044f6a014d9dfdd55405b9e5ec0496a184c7317b2145a5a82",
+    "verification/images/wide-after.jpg": "4642f559520b08cca8c4313a6ef6e2923bf7e573c9c0f481b6742847f84fc9d1",
+    "verification/images/wide-before.jpg": "eb1e2f42eb11ea26a41b9c88b71ad3a560affcb07f4a750307f08bf7102d65a3",
+    "verification/images/wide-garden.jpg": "3db5be75d5d5d416327dbb0167482e16678751c62b27b13e4e6bc969166e82a5",
+    "verification/images/wide-home.jpg": "9b19d26bf61ffe2eb80eda18be0e4fbe996bcb7a8504e71952272b9b9e8125ea",
+    "verification/offline.py": "7638d25da415a6ff558500f26fee5d18c410a9791975482370813351c2f4cc14",
+    "verification/README.md": "99107fc1034fff0c550f55999899f1a27ca83a70e3059d77730d10a18a3d7910",
+    "verification/screens.py": "f702862c094e6115346a33c32f595ad42b2dc8c38b5d37be8684d4ebbc641e55",
+    "docs/gallery/01_首页预览.jpg": "b0a86704c953877ab301c52e819ea45ba8f9f83aa556c7c3a09568e1d0ecbea3",
+    "docs/gallery/02_市场缺口.jpg": "7a08ee12b768fce0e7ece05209db3668225851fd1c701202f4496ad909ba8425",
+    "docs/gallery/03_调入木料.jpg": "10ea20f341acac2609be9dc9ab0f4a6a19f14c3c39254931e11c6121cfe23fe8",
+    "docs/gallery/04_庄园花园.jpg": "7f23a119911bf5a14d4ae2e1854766d29381306da0b2de534e00480c1d503db3",
+    "docs/gallery/05_商会宗旨.jpg": "b9e7fc2b741cda76df441478ff7c760291fd13e16838172005ff083fa1303ea0",
+    "docs/gallery/06_共和国原案.jpg": "4a33a2b8200378e65f6369e782e2419b6c1f9e26d1265601f6529c0ec72886ce",
+    "docs/gallery/07_查找商品.jpg": "10f8d95052ca8497c349e67484caa00f0e0fe2eca0644acaf4f6469a17540276"
+  }
+}
