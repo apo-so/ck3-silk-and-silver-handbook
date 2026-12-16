@@ -1,4 +1,4 @@
-/* Local Guanchuang adapter for the model's Scrollbar_Vertical and auto-sized text_multi. */
+/* Local Study adapter for the model's Scrollbar_Vertical and auto-sized text_multi. */
 (()=>{
  const controls=new Map();
  const P=window.CK_SCROLL, byId=new Map();

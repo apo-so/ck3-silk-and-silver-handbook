@@ -29,7 +29,7 @@
 | 本地 HTTP 站点 | 390 × 844 | 12 | 城堡预览、木料调入与撤回、庄园花园 |
 | 断网打开订阅包里的 HTML | 390 × 844 | 12 | 同上 |
 
-这 64 次读回与单文件的 59 项有重复，不合计为独立用例。四次都检查了观窗高度、首屏可见、页面宽度及章节联动，未记录脚本捕获的页面错误。早期版本曾出现窗口压成窄条的问题，本轮也核对了窗口高度。单文件脚本另有 1440 × 965 和 390 × 845 两种视口。
+这 64 次读回与单文件的 59 项有重复，不合计为独立用例。四次都检查了练习区高度、首屏可见、页面宽度及章节联动，未记录脚本捕获的页面错误。早期版本曾出现窗口压成窄条的问题，本轮也核对了窗口高度。单文件脚本另有 1440 × 965 和 390 × 845 两种视口。
 
 [桌面初始画面](images/wide-home.jpg) · [窄屏初始画面](images/narrow-home.jpg) · [窄屏建成花园](images/narrow-garden.jpg)
 
@@ -40,7 +40,7 @@
 ## 兼容性与已知限制
 
 - 视口模拟不等于真机触屏测试。Safari、Firefox、移动端真机及无解压流支持的浏览器没有在本轮验证。
-- 网页包通过本机回环地址提供服务。公网站点可独立更新，公开地址曾出现正文先加载、观窗稍后显示的情况。这里不对公网首屏速度或网页与发版包逐字节一致性作保证。
+- 网页包通过本机回环地址提供服务。公网站点可独立更新，公开地址曾出现正文先加载、练习区稍后显示的情况。这里不对公网首屏速度或网页与发版包逐字节一致性作保证。
 - ZIP 解包验证不代表通过 Steam 客户端完成订阅。外部下载、互联网访问条件与各地区网络未覆盖。
 - 练习不写入游戏。未穷举所有地产、货物、法律、每章的每个分支或所有异常路径。
 
@@ -52,9 +52,9 @@
 python build.py --verify --out dist-replay
 python -m pip install playwright==1.62.0
 python -m playwright install chromium
-python verification/offline.py dist-replay/ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2.html dist-replay/actions
-python -m zipfile -e dist-replay/ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-offline.zip dist-replay/offline
-python -m zipfile -e dist-replay/ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-web.zip dist-replay/web
+python verification/offline.py dist-replay/ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-player.html dist-replay/actions
+python -m zipfile -e dist-replay/ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-player-offline.zip dist-replay/offline
+python -m zipfile -e dist-replay/ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-player-web.zip dist-replay/web
 python verification/screens.py dist-replay
 ~~~
 

@@ -375,10 +375,10 @@
     if (commands.some(c => !c.local && !c.changes)) feedback.push('此操作含未模拟的 CK3 引擎命令，可在“控件来源”查看。');
     notice.textContent = feedback.join(' ') || el.getAttribute('aria-label');
     const detail = {instance:node.id, button, commands};
-    window.dispatchEvent(new CustomEvent('guanchuang-action', {detail}));
+    window.dispatchEvent(new CustomEvent('ssyxstudy-action', {detail}));
     if (parent !== window) {
-      if (grouped && changed.size) parent.postMessage({type:'guanchuang-values', values:[...values]}, '*');
-      parent.postMessage({type:'guanchuang-action', detail}, '*');
+      if (grouped && changed.size) parent.postMessage({type:'ssyxstudy-values', values:[...values]}, '*');
+      parent.postMessage({type:'ssyxstudy-action', detail}, '*');
     }
   }
   scene.addEventListener('click',e=>{if(!e.target.closest('input'))handle(e.target.closest('[data-action]'))});
@@ -493,7 +493,7 @@
     if (grouped) {
       await new Promise(resolve => {
         window.addEventListener('message', event => {
-          if (event.source !== parent || event.data?.type !== 'guanchuang-sync') return;
+          if (event.source !== parent || event.data?.type !== 'ssyxstudy-sync') return;
           if (event.data.values) {
             const next = new Map(event.data.values);
             if (next.size !== values.size || [...values.keys()].some(k =>
@@ -503,11 +503,11 @@
           }
           resolve();
         });
-        parent.postMessage({type:'guanchuang-request'}, '*');
+        parent.postMessage({type:'ssyxstudy-request'}, '*');
       });
     }
     if (data.save) installSaveTools();
-    redraw=layout;await document.fonts.load('15px GuanchuangLayoutFont');await document.fonts.ready;
+    redraw=layout;await document.fonts.load('15px StudyLayoutFont');await document.fonts.ready;
     render();await settled();notice.textContent=data.interaction?'离线预览，数值按快照中声明的规则变化。':'可直接操作窗口中的控件。';document.body.dataset.ready='1';
   }
   function warmTargets(limit) {
@@ -523,5 +523,5 @@
   async function warm(id) {
     restore(initial);for(const cmd of nodes.get(id).commands)if(cmd.button !== 'right')apply(cmd.local);render();await settled();
   }
-  window.GuanchuangReader={changeTree,model:data.model,applyConditions,paint,receive,start,settled,warmTargets,warm};
+  window.StudyReader={changeTree,model:data.model,applyConditions,paint,receive,start,settled,warmTargets,warm};
 })();

@@ -1,6 +1,6 @@
 /* Native-source layout projection. No window names or page-specific coordinates. */
 (() => {
-  const reader = window.GuanchuangReader;
+  const reader = window.StudyReader;
   const model = reader?.model || JSON.parse(document.getElementById('gc-model').textContent);
   const scene = document.getElementById('gc-scene');
   const bitmaps = new Map(), choices = new Map();
@@ -259,7 +259,7 @@
     const text=reader||sampledRawText(n,p)?renderedText(n,p,parentText):(p.raw_text??n.text??parentText);
     let natural=[0,0];
     if(drawsOwnText(n)) {
-      const fs=number(p.fontsize)||15;ctx.font=fs+'px GuanchuangLayoutFont';
+      const fs=number(p.fontsize)||15;ctx.font=fs+'px StudyLayoutFont';
       const lines=plain(text||parentText).split('\n'),lineHeight=fs*1.25;
       const maxWidth=number(p.max_width)||aw||available[0];
       const width=Math.max(0,...lines.map(t=>ctx.measureText(t).width))+(p.preview_text_icon ? fs*1.4 : 0);
@@ -649,7 +649,7 @@
         whiteSpace:yes(p.multiline)||n.authored_kind==='text_multi'?'pre-wrap':'pre',overflow:'hidden',lineHeight:'1.25',
         display:'flex',alignItems:align.includes('top')?'flex-start':align.includes('bottom')?'flex-end':'center',
         justifyContent:align.includes('left')?'flex-start':align.includes('right')?'flex-end':'center'});
-      if (face==='Light') label.style.fontFamily='GuanchuangWeakFont, GuanchuangLayoutFont, sans-serif';
+      if (face==='Light') label.style.fontFamily='StudyWeakFont, StudyLayoutFont, sans-serif';
       if (p.preview_text_icon) label.dataset.textIcon=p.preview_text_icon;
       if (p.preview_text_link) {
         label.style.textDecorationLine='underline';

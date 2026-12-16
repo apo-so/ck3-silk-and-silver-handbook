@@ -15,7 +15,7 @@ const teasers={land:'造空地产、改建主楼，分清扩容与拆区。',est
 const paragraphs=parts=>parts.map(t=>'<p>'+esc(t)+'</p>').join('');
 function home(){
  const {intro,why,scope,wood}=welcome;
- return `<div class="hero start" style="--art:url('${art('tgp_silk_road')}')"><div class="rubric">研学工具包　·　交互式玩家手册</div><h1>丝绸与白银</h1><p id="intro">这本手册可以直接动手试。选一章，跟着提示操作观窗，无需启动游戏。<br>${esc(intro)}</p></div>
+ return `<div class="hero start" style="--art:url('${art('tgp_silk_road')}')"><div class="rubric">研学工具包　·　交互式玩家手册</div><h1>丝绸与白银</h1><p id="intro">这本手册可以直接动手试。选一章，跟着提示动手练习，无需启动游戏。<br>${esc(intro)}</p></div>
  <section id="why" class="reader-copy">${st('为什么做这套研学工具包？')}${paragraphs(why.slice(0,-1))}<p class="purpose">${esc(why.at(-1))}</p></section>
  <section class="reader-copy" id="scope">${st('先试一遍，还是直接进游戏？')}<p>${esc(scope)}</p>${pathline(find('start').route)}<div class="row">${jump('start','第一次使用','cta')}${jump('target','选对目标')}</div></section>
  <section class="home-lab reader-copy" id="wood"><div><h3>第一次练习，先看威尼斯的木料</h3>${paragraphs(wood)}</div>${jump('market','跟着市场一章试一遍','cta')}</section>
@@ -47,7 +47,7 @@ function chapter(x){
  const i=ids.indexOf(x.id);
  return `<div class="hero compact" style="--art:url('${art(x.art)}')"><div class="rubric">${num(i)}　${x.name}</div><h1>${x.heading}</h1></div><div id="lead" class="reader-copy">${paragraphs(x.lead)}</div>${pathline(x.route)}
  <nav class="local" aria-label="本章定位"><a href="#${x.id}/steps">怎么操作</a><a href="#${x.id}/detail">条件与分支</a>${catalogs(x)?'<a href="#'+x.id+'/catalog">'+(x.id==='law'?'法律索引':'商品索引')+'</a>':''}<a href="#${x.id}/evidence">实机对照</a><a href="#${x.id}/sources">查证依据</a></nav>
- <section id="steps">${st('跟着做一次',mark('源码推断'))}<div class="walk"><ol class="steps">${x.steps.map(s=>'<li>'+s+'</li>').join('')}</ol><aside class="practice"><h3>在观窗里试试</h3><ol>${x.play.map(t=>'<li>'+t+'</li>').join('')}</ol>${launch(x.id,'放大本章观窗')}</aside></div></section>${note(x.warning)}
+ <section id="steps">${st('跟着做一次',mark('源码推断'))}<div class="walk"><ol class="steps">${x.steps.map(s=>'<li>'+s+'</li>').join('')}</ol><aside class="practice"><h3>动手试试</h3><ol>${x.play.map(t=>'<li>'+t+'</li>').join('')}</ol>${launch(x.id,'放大本章练习')}</aside></div></section>${note(x.warning)}
  <section id="detail">${st('条件与分支')}<div class="cases">${x.units.map(([a,s,t],i)=>`<article class="case" id="u${i}"><h3>${a}</h3><p>${t}</p>${mark(s)}</article>`).join('')}</div></section>${catalogs(x)}${evidence(x)}${sources(x)}${pagers(i)}`
 }
 function about(){
@@ -62,18 +62,18 @@ function about(){
  ['没有覆盖的情况','未逐项实测全部法律、建筑、身份、多人状态和其他 Mod 组合。R21c 的提前结算、每个搜索子窗拖动、每种货物的实际成交仍待核。网页不能给出引擎结果。','待核']
  ];
  return `<div class="hero compact" style="--art:url('${art('fractious')}')"><div class="rubric">09　版本与查证</div><h1>哪些改变发生在游戏里？</h1><p>本书对应 1.0.0 的 CK3 1.21.2 适配版。读完一章，可以用末尾的步骤编号和原图复查。</p></div>
- <section>${st('版本与适用范围')}<p class="intro">这本交互式手册为独立版 1.0.0，观窗仅改变练习样本。要在存档中操作，需另装《丝绸与白银研学工具包》。以下说明对应游戏内工具包正式版 <b>1.0.0</b>，适配 CK3 1.21.2。2026 年 12 月 16 日核对了城堡四级基准和开罗市场委托。威尼斯演练沿用原样本，实机截图保留各自拍摄时的版本。描述文件未列出作者、工坊编号或独立依赖。本书不推断工坊发布状态或未启用相关游戏内容时的行为。</p>
- <p class="intro">原有五页的实机记录来自较早版本。新版市场委托已在开罗复测，其他功能没有全部重测。与本机原版在扫描范围内未发现同路径文件或同类同键覆盖。工具仍会改变原有世界状态，其他修改同一目标或规则的 Mod 可能影响结果。</p></section>
+ <section>${st('版本与适用范围')}<p class="intro">这本交互式手册为独立版 1.0.0，练习仅改变手册中的样本。要在存档中操作，需另装《丝绸与白银研学工具包》。以下说明对应游戏内工具包正式版 <b>1.0.0</b>，适配 CK3 1.21.2。2026 年 12 月 16 日核对了城堡四级基准和开罗市场委托。威尼斯演练沿用原样本，实机截图保留各自拍摄时的版本。可用功能取决于你启用的游戏内容和角色身份。</p>
+ <p class="intro">原有五页的实机记录来自较早版本。新版市场委托已在开罗复测，其他功能没有全部重测。工具仍会改变原有世界状态，其他修改同一目标或规则的 Mod 可能影响结果。</p></section>
  <section>${st('新增内容与原版行为')}<div class="cases">${topics.map(([a,t,s])=>'<div class="case"><h3>'+a+'</h3><p>'+t+'</p>'+mark(s,false)+'</div>').join('')}</div></section>
- <section>${st('怎样复验')}<p>打开手册首页可直接在常驻观窗操作。进入游戏后，从重要决议打开工具包。先比对两处地产，再去威尼斯查看木料。法律选「驱逐」，确认现行与原案各自的标签。实机图来自受控的存档副本。章节里的 R21c 和 R21b 代表不同测试版本，图上的日期和人物决定这些数值是否能复现。</p><p class="intro">游戏图中读数、脚本允许的行为、网页可操作的样本分开记录。手册新增的导航、全文查找、演练状态栏、练习提示和原图浏览属于研学扩展。演练沿用工程的五页操作模型，布局与游戏部分控件有差异。原版图像素材归原权利人所有。</p>
+ <section>${st('回到游戏里怎么对照')}<p>先选同一处地产，确认城堡等级，再看木料的进口与缺口。切换法律时，分别查看「现行」和「原案」。练习与实机图中的角色、地区和日期可能不同，比较数字前请先看清目标。</p><p class="intro">手册里的练习随时可以重置。游戏中的建造、调货和改法会改变当前存档，建议先另存一份。原版图像素材归原权利人所有。</p>
  <div class="xref">${chapters.map(x=>'<a href="#'+x.id+'/sources">'+x.name+'</a>').join('')}</div>
- <p class="fine">安装版 GUI SHA-256　${sha}</p></section>${pagers(9)}`
+ </section>${pagers(9)}`
 }function menu(open){document.body.classList.toggle('menu',open);$('#shade').hidden=!open;$('[aria-label="全书目录"][data-act]').setAttribute('aria-expanded',String(open))}
 function closeD(){for(let d of $$('dialog[open]'))d.close()}
 function render(){
  const previous=here?.id;
  const [id,anchor]=location.hash.slice(1).split('/');routeId=ids.includes(id)?id:'home';here=find(routeId);
- closeD();menu(false);syncReader(previous!==here?.id);$('#place').textContent=routeId==='home'?'五页观窗':label(routeId);document.title=label(routeId)+' · 丝绸与白银研学工具包交互式玩家手册';
+ closeD();menu(false);syncReader(previous!==here?.id);$('#place').textContent=routeId==='home'?'自由练习':label(routeId);document.title=label(routeId)+' · 丝绸与白银研学工具包交互式玩家手册';
  $$('[data-link]').forEach(a=>{if(a.dataset.link===routeId)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#body').innerHTML=here?chapter(here):routeId==='home'?home():about();
  if($('#lookup')){$('#lookup').oninput=e=>fill(e.target.value);fill()}
@@ -119,7 +119,7 @@ function hints(k){
 }
 function frame(k){
  readyTab=false;requested=k;lessonPage=k;hints(k);
- const f=document.createElement('iframe');f.title='丝绸与白银 · 可操作观窗';f.loading='eager';f.dataset.firstPage=String(k);f.srcdoc=window.SSYXBook.page('play.html');
+ const f=document.createElement('iframe');f.title='丝绸与白银 · 可动手练习';f.loading='eager';f.dataset.firstPage=String(k);f.srcdoc=window.SSYXBook.page('play.html');
  host.dataset.loading='1';host.replaceChildren(f);$('#sandbox').scrollTo(0,0)
 }
 function send(k){

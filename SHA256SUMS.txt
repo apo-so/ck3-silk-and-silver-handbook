@@ -1,4 +1,4 @@
-b34f70458d962ef0a5a74749dec10fe96719a4f390434d1acc3f42ec4803fc33  ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-offline.zip
-6014af44ffec71e5ea3cec687834fad3dfafaa48312ff1967ee6053cea54eb1c  ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-web.zip
-91d486068426ad95f5cff788573069746af52e6afa8ee69ccc408731009bf965  ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2.html
+7c9e5e36f2ae56269514fbd60a90b9e52a3d9ed0fae9650f201f4c9f468b27ab  ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-player-offline.zip
+414854a6e7cecf45c98450fb978078fe62c007a5283bb6e023f16fe9796c8f61  ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-player-web.zip
+5db89f46ac361d0196ac0cb27bbfcc110e8cff5b91437c5791f3ab6080b81e98  ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-player.html
 5a5034c09a2776a96bd8269698694a59967537e2fa4cae11ae0031836de47214  OFL.txt

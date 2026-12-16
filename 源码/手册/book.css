@@ -125,5 +125,5 @@ body.viewing{overflow:hidden}#sandbox{min-height:0;overflow:hidden}#host{min-hei
 
 .brand .logo small{display:block;line-height:1.35;letter-spacing:.03em;font-size:12px}
 
-#host[data-loading]::after {position:absolute;inset:0;background:radial-gradient(ellipse at center,#183630,#0e171c);color:#f2dfb5;display:grid;place-items:center;content:'正在载入五页观窗…';font:500 16px/1.6 system-ui;letter-spacing:.08em;pointer-events:none;animation:fadeNote 14s forwards}
+#host[data-loading]::after {position:absolute;inset:0;background:radial-gradient(ellipse at center,#183630,#0e171c);color:#f2dfb5;display:grid;place-items:center;content:'正在载入自由练习…';font:500 16px/1.6 system-ui;letter-spacing:.08em;pointer-events:none;animation:fadeNote 14s forwards}
 @keyframes fadeNote{0%,95%{opacity:1}100%{opacity:0}}

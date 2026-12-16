@@ -643,7 +643,7 @@ if (el('native')) (async()=>{
    if(committed){S=structuredClone(committed);M=structuredClone(savedM);ready=true}
    el('notice').textContent='更新失败，保留原画面。'+m.message;return;
   }
-  if(m?.type!=='guanchuang-action'||m.detail?.button!=='left')return;
+  if(m?.type!=='ssyxstudy-action'||m.detail?.button!=='left')return;
   // Navigation events are replaceable. Never apply an old construction click to a new district.
   if(ready||m.detail.commands.some(c=>c.text.includes("GetScriptedGui('ssyx17_district')")))handle(m.detail);
  });
@@ -1050,7 +1050,7 @@ function field17(S,rev,post){
  input.type='search';input.id='ssyx27-'+kind;input.setAttribute('aria-label',label);input.placeholder=label;
  input.maxLength=55;input.spellcheck=false;input.autocomplete='off';input.dataset.pageFilter=kind;
  const indent=kind==='estate'?32:field.querySelector('[data-name="icon_flat_standard_gold"]')?30:9;
- input.style.cssText='position:absolute;inset:0 0 0 '+indent+'px;width:calc(100% - '+indent+'px);height:100%;margin:0;padding:0 7px 0 0;z-index:16;outline:none;color:#f2e5ce;background:transparent;border:0;box-sizing:border-box;font:16px GuanchuangLayoutFont,"Microsoft YaHei",sans-serif;cursor:text;pointer-events:auto;color-scheme:dark';
+ input.style.cssText='position:absolute;inset:0 0 0 '+indent+'px;width:calc(100% - '+indent+'px);height:100%;margin:0;padding:0 7px 0 0;z-index:16;outline:none;color:#f2e5ce;background:transparent;border:0;box-sizing:border-box;font:16px StudyLayoutFont,"Microsoft YaHei",sans-serif;cursor:text;pointer-events:auto;color-scheme:dark';
  for(const node of field.querySelectorAll('.gc-native-text'))node.style.visibility='hidden';
  field.removeAttribute('aria-description');field.removeAttribute('title');field.tabIndex=-1;field.style.cursor='text';
  field.querySelectorAll('input').forEach(n=>{if(n!==input)n.remove()});
@@ -1088,7 +1088,7 @@ function inlineSearch16(win,S,rev,post){
  const st=inline16={key,input,pending:null,timer:0,composing:false};
  input.type='search';input.maxLength=55;input.autocomplete='off';input.spellcheck=false;
  input.id='ssyx26-inline-search';input.placeholder=hint;input.setAttribute('aria-label',hint);
- input.style.cssText='position:absolute;inset:0;z-index:14;width:100%;height:100%;padding:0 12px;background:transparent;color:#f3e5ca;outline:0;border:0;box-sizing:border-box;pointer-events:auto;cursor:text;font:17px GuanchuangLayoutFont,"Microsoft YaHei",sans-serif;color-scheme:dark';
+ input.style.cssText='position:absolute;inset:0;z-index:14;width:100%;height:100%;padding:0 12px;background:transparent;color:#f3e5ca;outline:0;border:0;box-sizing:border-box;pointer-events:auto;cursor:text;font:17px StudyLayoutFont,"Microsoft YaHei",sans-serif;color-scheme:dark';
  for(const node of field.querySelectorAll('.gc-native-text'))node.style.visibility='hidden';
  field.removeAttribute('data-op');field.removeAttribute('aria-description');field.removeAttribute('title');field.tabIndex=-1;
  field.style.pointerEvents='auto';field.style.cursor='text';field.append(input);
@@ -1156,7 +1156,7 @@ function placePopup(S,rev,post){
  }
  if(!S.edit)return;
  const edit=document.createElement('form');edit.id='ssyx18-input-window';
- edit.style.cssText='position:absolute;width:358px;height:136px;pointer-events:auto;background:#20282d;border:2px ridge #a38b63;box-shadow:0 5px 20px #090b0ec9;padding:9px 14px;color:#eadcbf;font:17px GuanchuangLayoutFont,"Microsoft YaHei",sans-serif';
+ edit.style.cssText='position:absolute;width:358px;height:136px;pointer-events:auto;background:#20282d;border:2px ridge #a38b63;box-shadow:0 5px 20px #090b0ec9;padding:9px 14px;color:#eadcbf;font:17px StudyLayoutFont,"Microsoft YaHei",sans-serif';
  edit.innerHTML='<div style="height:32px" data-drag>输入名称</div><input type="search" placeholder="搜索当前目录" aria-label="输入名称" autocomplete="off" maxlength="55" style="width:100%;height:36px;color:#eee2cd;border:1px solid #938067;background:#12191e;padding:4px 8px;font:inherit"><div style="display:flex;gap:12px;justify-content:flex-end;margin-top:9px"><button type="button">取消</button><button type="submit">查找</button></div>';
  const input=edit.querySelector('input');const slot=S.place+'-'+(m.edit||'')+'-'+(forBuildings?'building-'+S.room:S.popup);
  input.value=typed.get(slot)??((forBuildings?S.buildFilter:S.filter)||'');
@@ -1335,7 +1335,7 @@ function placePopup(S,rev,post){
   const edit=document.createElement('input');
   edit.dataset.ssyxField='1';edit.type='search';edit.placeholder='搜索'+({land:'直辖地产',home:'住所',market:'市场'})[k];edit.maxLength=48;
   edit.setAttribute('aria-label',edit.placeholder);edit.setAttribute('aria-controls',name);edit.autocomplete='off';edit.spellcheck=false;
-  edit.style.cssText='position:absolute;z-index:10;pointer-events:auto;inset:0 4px 0 31px;width:calc(100% - 35px);color:#efe0bf;background:transparent;border:0;outline:0;cursor:text;font:16px GuanchuangLayoutFont,"Microsoft YaHei",sans-serif;color-scheme:dark';
+  edit.style.cssText='position:absolute;z-index:10;pointer-events:auto;inset:0 4px 0 31px;width:calc(100% - 35px);color:#efe0bf;background:transparent;border:0;outline:0;cursor:text;font:16px StudyLayoutFont,"Microsoft YaHei",sans-serif;color-scheme:dark';
   box.style.pointerEvents='auto';box.append(edit);
   const empty=document.createElement('div');empty.dataset.ssyxField='1';empty.textContent='没有匹配的目标';
   empty.style.cssText='position:absolute;display:none;top:46px;left:14px;height:33px;line-height:33px;font-size:16px;color:#d7ceba;pointer-events:none';menu.append(empty);
@@ -1452,7 +1452,7 @@ function placePopup(S,rev,post){
   
   for(const src of ['interactive/ck3_save.js','interactive/paint.js','interactive/view.js','interactive/native.js'])
    await new Promise((ok,bad)=>{const s=document.createElement('script');s.src=window.SSYXBook.url(src.split('/').pop());s.onload=ok;s.onerror=()=>bad(Error('读取渲染器失败'));document.body.append(s)});
-  await window.GuanchuangReader.mounted;
+  await window.StudyReader.mounted;
   publish(root,job);
  }
  // Combine only consecutive uncommitted selections. The outer dispatcher
@@ -1478,7 +1478,7 @@ function placePopup(S,rev,post){
      if(!shown)await start(root,job);
      else {
       job.positions=visibleScroll();
-      await GuanchuangReader.changeTree(root,()=>job.rev===latest,()=>publish(root,job));
+      await StudyReader.changeTree(root,()=>job.rev===latest,()=>publish(root,job));
      }
     }catch(err){
      console.error(err);
