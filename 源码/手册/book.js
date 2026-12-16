@@ -42,7 +42,7 @@ function fill(filter=''){
  $('#total').textContent=g.length?'显示 '+g.length+' 个法组及其全部档位':'没有匹配的法档。清空后查看全部。'
  }}
 function evidence(x){return `<section id="evidence">${st('实机对照','点击图片放大，可用方向键切换')}<p class="story">${x.story}</p><div class="proofgrid ${x.images.length%2?'':'two'}">${x.images.map(([id,t],i)=>`<button data-photo="${i}"><img loading="lazy" width="320" style="width:100%" src="${window.SSYXBook.url('frames/'+id+'.png')}" alt="${t}"><em>${id[0]<'h'?'R21b':'R21c'}</em>${t}</button>`).join('')}</div></section>`}
-function sources(x){return `<section id="sources"><details class="panel"><summary>本章依据与复验位置</summary>${x.refs.map(k=>{let [s,a,t]=refs[k];return '<div class="ref">'+mark(s,false)+'<div><b>'+a+'</b>'+t+'</div></div>'}).join('')}<p class="note">玩家手册对照正式版 1.0.0，内置五页操作样本。<a href="#about">查看版本和证据范围 →</a></p></details></section>`}
+function sources(x){return `<section id="sources"><details class="panel"><summary>本章依据与复验位置</summary>${x.refs.map(k=>{let [s,a,t]=refs[k];return '<div class="ref">'+mark(s,false)+'<div><b>'+a+'</b>'+t+'</div></div>'}).join('')}<p class="note">玩家手册 1.0.0 · CK3 1.21.2，内置五页操作样本。<a href="#about">查看版本和证据范围 →</a></p></details></section>`}
 function chapter(x){
  const i=ids.indexOf(x.id);
  return `<div class="hero compact" style="--art:url('${art(x.art)}')"><div class="rubric">${num(i)}　${x.name}</div><h1>${x.heading}</h1></div><div id="lead" class="reader-copy">${paragraphs(x.lead)}</div>${pathline(x.route)}
@@ -61,9 +61,9 @@ function about(){
  ['本版实机证据','沿用 R21c 选地往返、木料调入、花园建拆、放贷人预览、原案反例、主窗移动及城堡提示。R21b 只沿用明确标注的相同功能案例，旧选择列表缺陷不作为当前行为。','实机核对'],
  ['没有覆盖的情况','未逐项实测全部法律、建筑、身份、多人状态和其他 Mod 组合。R21c 的提前结算、每个搜索子窗拖动、每种货物的实际成交仍待核。网页不能给出引擎结果。','待核']
  ];
- return `<div class="hero compact" style="--art:url('${art('fractious')}')"><div class="rubric">09　版本与查证</div><h1>哪些改变发生在游戏里？</h1><p>本书以正式版 1.0.0 为准。读完一章，可以用末尾的步骤编号和原图复查。</p></div>
- <section>${st('版本与适用范围')}<p class="intro">这本交互式手册为独立版 1.0.0，观窗仅改变练习样本。要在存档中操作，需另装《丝绸与白银研学工具包》。以下说明对应游戏内工具包正式版 <b>1.0.0</b>，对应工程版本 R21c，声明支持 CK3 1.21.1。核对日期为 2026 年 12 月 15 日。描述文件未列出作者、工坊编号或独立依赖。本书不推断工坊发布状态或未启用相关游戏内容时的行为。</p>
- <p class="intro">游戏内工具包的 37 个内容文件与 1.0.0 正式包逐项一致。与本机原版在扫描范围内未发现同路径文件或同类同键覆盖。工具仍会改变原有世界状态，其他修改同一目标或规则的 Mod 可能影响结果。</p></section>
+ return `<div class="hero compact" style="--art:url('${art('fractious')}')"><div class="rubric">09　版本与查证</div><h1>哪些改变发生在游戏里？</h1><p>本书对应 1.0.0 的 CK3 1.21.2 适配版。读完一章，可以用末尾的步骤编号和原图复查。</p></div>
+ <section>${st('版本与适用范围')}<p class="intro">这本交互式手册为独立版 1.0.0，观窗仅改变练习样本。要在存档中操作，需另装《丝绸与白银研学工具包》。以下说明对应游戏内工具包正式版 <b>1.0.0</b>，适配 CK3 1.21.2。2026 年 12 月 16 日核对了城堡四级基准和开罗市场委托。威尼斯演练沿用原样本，实机截图保留各自拍摄时的版本。描述文件未列出作者、工坊编号或独立依赖。本书不推断工坊发布状态或未启用相关游戏内容时的行为。</p>
+ <p class="intro">原有五页的实机记录来自较早版本。新版市场委托已在开罗复测，其他功能没有全部重测。与本机原版在扫描范围内未发现同路径文件或同类同键覆盖。工具仍会改变原有世界状态，其他修改同一目标或规则的 Mod 可能影响结果。</p></section>
  <section>${st('新增内容与原版行为')}<div class="cases">${topics.map(([a,t,s])=>'<div class="case"><h3>'+a+'</h3><p>'+t+'</p>'+mark(s,false)+'</div>').join('')}</div></section>
  <section>${st('怎样复验')}<p>打开手册首页可直接在常驻观窗操作。进入游戏后，从重要决议打开工具包。先比对两处地产，再去威尼斯查看木料。法律选「驱逐」，确认现行与原案各自的标签。实机图来自受控的存档副本。章节里的 R21c 和 R21b 代表不同测试版本，图上的日期和人物决定这些数值是否能复现。</p><p class="intro">游戏图中读数、脚本允许的行为、网页可操作的样本分开记录。手册新增的导航、全文查找、演练状态栏、练习提示和原图浏览属于研学扩展。演练沿用工程的五页操作模型，布局与游戏部分控件有差异。原版图像素材归原权利人所有。</p>
  <div class="xref">${chapters.map(x=>'<a href="#'+x.id+'/sources">'+x.name+'</a>').join('')}</div>

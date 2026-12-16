@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "mod": {
-    "file": "ck3-silk-and-silver-handbook-v1.0.0-offline.zip",
+    "file": "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-offline.zip",
     "order": [
       "ssyx_handbook.mod",
       "ssyx_handbook/descriptor.mod",
@@ -31,14 +31,14 @@
     "level": 5
   },
   "sha256": {
-    "ck3-silk-and-silver-handbook-v1.0.0-offline.zip": "ad47b8f9592fc40f822410008742f2e409c745a9fd0c5be801fdc960f5cd5f33",
-    "ck3-silk-and-silver-handbook-v1.0.0-web.zip": "41cd3d60d118bf116962051f8c672ee62285f21de63f3351a8e4b8a6770db070",
-    "ck3-silk-and-silver-handbook-v1.0.0.html": "66c9d3c7b4676db1ac0ebdab42ccb5e8fdff32052e2ddffd4bc08edeaebf6224"
+    "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-offline.zip": "b34f70458d962ef0a5a74749dec10fe96719a4f390434d1acc3f42ec4803fc33",
+    "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-web.zip": "6014af44ffec71e5ea3cec687834fad3dfafaa48312ff1967ee6053cea54eb1c",
+    "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2.html": "91d486068426ad95f5cff788573069746af52e6afa8ee69ccc408731009bf965"
   },
   "html": "丝绸与白银研学工具包交互式玩家手册.html",
-  "reader": "ck3-silk-and-silver-handbook-v1.0.0.html",
+  "reader": "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2.html",
   "web": {
-    "file": "ck3-silk-and-silver-handbook-v1.0.0-web.zip",
+    "file": "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-web.zip",
     "order": [
       "assets/0432228071128a847d35.webp",
       "assets/0b69a37a1bec45531d23.webp",
@@ -139,5 +139,7 @@
     "dates": {},
     "attr": 2176188416,
     "level": 5
-  }
+  },
+  "ck3": "1.21.2",
+  "release_tag": "v1.0.0-ck3-1.21.2"
 }

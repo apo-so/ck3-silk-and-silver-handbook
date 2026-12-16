@@ -70,6 +70,10 @@ def test(br, mode, width):
         assert name in page.title(), page.title()
         g('#host[data-loading]').wait_for(state='detached', timeout=30000)
         check('已建 3 级', '当前预览 3 级')
+        for level, control in [(3, 3), (4, 5), (1, 1), (2, 2), (3, 3)]:
+            if level != 3 or len(done) > 1:
+                loc('[data-name=ssyx_land_level_chip]').nth(level-1).click()
+            check('已建 3 级', f'当前预览 {level} 级', f'聚落规模基准 +{level*5}控制力基准 +{control}')
         dims = g('#host iframe').bounding_box()
         container = g('#sandbox').bounding_box()
         assert dims['height'] >= (225 if mobile else 660) and abs(dims['height'] - container['height']) < 2, (dims, container)
@@ -82,6 +86,7 @@ def test(br, mode, width):
         snap(1)
         nav('market', '市场供需')
         check('进口60', '估算缺口20')
+        expect(g('#body')).to_contain_text('开罗实测')
         snap(2)
         hit('12/1/4')
         check('进口80', '估算缺口0', '研学委托1')

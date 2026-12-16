@@ -32,5 +32,5 @@ if len(sys.argv) == 2:
     verify(Path(sys.argv[1]), data["rebuilt_sha256"])
 elif len(sys.argv) > 2:
     raise SystemExit("Usage: python verification/check.py [build-output]")
-print("OK:", data["tag"], data["source_commit"])
+print("OK:", data["tag"], data["source_ref"])
 

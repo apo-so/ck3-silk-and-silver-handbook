@@ -1,58 +1,48 @@
 {
-  "tag": "v1.0.0",
-  "source_commit": "b3f82ba43073b9b31ba55140498d25e126509f7f",
+  "tag": "v1.0.0-ck3-1.21.2",
+  "source_ref": "refs/tags/v1.0.0-ck3-1.21.2",
   "python": "3.13.3",
   "command": "python build.py --verify",
   "published_files": {
-    "ck3-silk-and-silver-handbook-v1.0.0-offline.zip": {
-      "bytes": 19977534,
-      "sha256": "ad47b8f9592fc40f822410008742f2e409c745a9fd0c5be801fdc960f5cd5f33",
-      "download_check": "github_full_digest_plus_partial_downloads",
-      "downloaded_bytes_compared": 6017342
+    "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-offline.zip": {
+      "bytes": 21536229,
+      "sha256": "b34f70458d962ef0a5a74749dec10fe96719a4f390434d1acc3f42ec4803fc33"
     },
-    "ck3-silk-and-silver-handbook-v1.0.0-web.zip": {
-      "bytes": 19116785,
-      "sha256": "41cd3d60d118bf116962051f8c672ee62285f21de63f3351a8e4b8a6770db070",
-      "download_check": "github_full_digest_plus_partial_downloads",
-      "downloaded_bytes_compared": 4961009
+    "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-web.zip": {
+      "bytes": 19829716,
+      "sha256": "6014af44ffec71e5ea3cec687834fad3dfafaa48312ff1967ee6053cea54eb1c"
     },
-    "ck3-silk-and-silver-handbook-v1.0.0.html": {
-      "bytes": 19417274,
-      "sha256": "66c9d3c7b4676db1ac0ebdab42ccb5e8fdff32052e2ddffd4bc08edeaebf6224",
-      "download_check": "github_full_digest_plus_partial_downloads",
-      "downloaded_bytes_compared": 6834362
+    "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2.html": {
+      "bytes": 21491935,
+      "sha256": "91d486068426ad95f5cff788573069746af52e6afa8ee69ccc408731009bf965"
     },
     "OFL.txt": {
       "bytes": 4389,
-      "sha256": "5a5034c09a2776a96bd8269698694a59967537e2fa4cae11ae0031836de47214",
-      "download_check": "full_file",
-      "downloaded_bytes_compared": 4389
+      "sha256": "5a5034c09a2776a96bd8269698694a59967537e2fa4cae11ae0031836de47214"
     },
     "SHA256SUMS.txt": {
-      "bytes": 405,
-      "sha256": "edc6be5b2d30756040e0c0a844dac8c558f689ff1bc3b8f3fac840de767acd6e",
-      "download_check": "full_file",
-      "downloaded_bytes_compared": 405
+      "bytes": 438,
+      "sha256": "25903f58f64991abbc63a26e7a9e48737f7b6a27a167ab241089d3ceffee1614"
     }
   },
-  "release": "https://github.com/apo-so/ck3-silk-and-silver-handbook/releases/tag/v1.0.0",
+  "release": "https://github.com/apo-so/ck3-silk-and-silver-handbook/releases/tag/v1.0.0-ck3-1.21.2",
   "rebuilt_sha256": {
-    "ck3-silk-and-silver-handbook-v1.0.0-offline.zip": "ad47b8f9592fc40f822410008742f2e409c745a9fd0c5be801fdc960f5cd5f33",
-    "ck3-silk-and-silver-handbook-v1.0.0-web.zip": "41cd3d60d118bf116962051f8c672ee62285f21de63f3351a8e4b8a6770db070",
-    "ck3-silk-and-silver-handbook-v1.0.0.html": "66c9d3c7b4676db1ac0ebdab42ccb5e8fdff32052e2ddffd4bc08edeaebf6224"
+    "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-offline.zip": "b34f70458d962ef0a5a74749dec10fe96719a4f390434d1acc3f42ec4803fc33",
+    "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-web.zip": "6014af44ffec71e5ea3cec687834fad3dfafaa48312ff1967ee6053cea54eb1c",
+    "ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2.html": "91d486068426ad95f5cff788573069746af52e6afa8ee69ccc408731009bf965"
   },
   "source_sha256": {
     "build.py": "0127c792a2809dbc7fa022ea509524e856ca0b787513cccba8414ee7ba5b261d",
-    "mod/ssyx_handbook/descriptor.mod": "4c2898e6d6f40f5f21ba7e97c173daafc73c7f8b832262ec1208b1b84cb6e3b1",
+    "mod/ssyx_handbook/descriptor.mod": "785dbd3abbe74b674976c87d89fac2ed9c8b4aa5cba91f0b25bea29642aa083d",
     "mod/ssyx_handbook/thumbnail.png": "f5c8dbbcef11c5818e62adf83824b639b532dd30b14115bd3974cce7d4da91c3",
-    "mod/ssyx_handbook/先读我.txt": "217d3e9bd645ebbeb2b994dee4cf5598e714e7df3b58481e4d33a3084bd174fd",
-    "mod/ssyx_handbook.mod": "1ec6631c14263828bb73cda300fe8df8a99f7f1aa757fbb37ed75f124863b131",
-    "release.json": "8c9f6361f3cb397fe8217d5f8ad9c27b76056cd5726b833f1a46cecfefe8f6d1",
+    "mod/ssyx_handbook/先读我.txt": "7fdb76556724b0be908e0ba236aeaeacdc1ed18a2f595157a783290cdbdec579",
+    "mod/ssyx_handbook.mod": "7d9ebeb605398fe24c1b38cb54a1ec9552944dac482c62d9b2ba769b8af7b009",
+    "release.json": "6f208479d3cfc151c4e2969cd39fc56246f59930208a008b3ff6e2ca58c8eed8",
     "制作工具/media.py": "7bcf3ae650468e0ceedc79623506343d2f8b960bf76b95354ef008f01a086066",
     "制作工具/生成双端.py": "95577268024e3faa6e8d062381d6923b0945328e0acb19ed35f7f99f892734e5",
     "源码/手册/book.css": "a9f101bfd5d3633c9bccaa8cabaeef8a3369edd79730c68c0f63c7f7bc394ce3",
-    "源码/手册/book.js": "5227825f57716951c2392bd688182b56d7bc50ca612be9218014a4e51fae7a89",
-    "源码/手册/chapters.js": "e3b5eafdf579363f01cdd8f042d5cd304f09f562bb3ffe428ab6c09048152410",
+    "源码/手册/book.js": "ab35d15875d93d8aef4678702a1bb3729da745c68f499aa1762623f47a3d84ea",
+    "源码/手册/chapters.js": "847ceb523dd71cf21c52f9b7cc5ff2181a9250efee9942c462cef8c20573adba",
     "源码/手册/ck3_save.js": "9b8792492f4e023c80b906ea67047a72d520df3ed98469ca17a02759b4ab0dba",
     "源码/手册/end.html": "1302c6bc76d59b77d26ee44171b2c0c418e799188af61273b65050082f47fbab",
     "源码/手册/head.html": "0d00d0b29ed577d91649ecc572ab9517fafdde65a405b649f3684476f578fcac",
@@ -63,12 +53,12 @@
     "源码/手册/state.js": "6651df73de610959b3203643d6b215befe3d7a9b73bd9997671415db1b46ab56",
     "源码/手册/view.css": "b94ceb4db3d01f4057e9266d8f32303782230fc634dcd967f1fc3d32f3637963",
     "源码/手册/view.js": "2eecb44154f42f6a345bfc8ebeacf4046154f36066711460462189e15e74f96d",
-    "源码/手册/初始场景.js": "0d500daba63c6e07b51f5825a05b4836690024fce40da376404a3cddb12aea76",
-    "源码/手册/媒体.bin": "23a71404f2371443c2a7a62eb3a8d683dcc4d2e5e1d7a09af7ab191a419f1289",
-    "源码/手册/媒体索引.json": "3d0303cea845753fb424163a06310317985a0a02ed446e367e4588af4ffc1173",
+    "源码/手册/初始场景.js": "bf401579c73ca2697a941c51c2c678e41fad4d7b4fbb20dcae275f278ac7497c",
+    "源码/手册/媒体.bin": "3cc0d7e3c96da1f443336b9d059b4025c1043c8df9d74066ee4638c06f57fb9d",
+    "源码/手册/媒体索引.json": "251f51bf397d9e2234e47f9b7a0bd437dbbe435f6166fc379fc83a6d3d6f61f0",
     "源码/手册/模拟事务.js": "618eb3b35382cef5327d52185f7cd30cb1e032cdce174ee8eeecf73e9363f3b8",
     "源码/手册/滚动参数.js": "f4e3024d2359ed8330873cf6bb83ec0cf951bee9b02c83b1441554b268e0ee1a",
     "源码/手册/滚动控制.js": "49e4bf1b3c9a95da5f6dae0f312da926ae1c5c3d1bcf4562c96df61962d99ca8"
   },
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
 }

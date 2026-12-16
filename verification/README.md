@@ -1,6 +1,6 @@
 # 交互式玩家手册 · 1.0.0 验收报告
 
-**2026-12-15，Windows，Microsoft Edge 159.0.4402.55，Playwright 1.62.0。** 从 v1.0.0 独立克隆重建三份成品，再用浏览器点击其中的控件。离线单文件连续操作的 [59 个检查点](actions.md) 全部通过。另从离线 ZIP 和网页 ZIP 解压，在下列四种条件下测试。这里的数字来自演练样本，不能用来证明游戏引擎的结算结果。
+**2026-12-16，Windows，Microsoft Edge 159.0.4402.55，Playwright 1.62.0。** 从 1.0.0 的 CK3 1.21.2 适配源码重建三份成品，再用浏览器点击其中的控件。离线单文件连续操作的 [59 个检查点](actions.md) 全部通过。另从离线 ZIP 和网页 ZIP 解压，在下列四种条件下测试。这里的数字来自演练样本，不能用来证明游戏引擎的结算结果。
 
 [分项结果](actions.md) · [结构化读数](browser.json) · [构建及下载校验](build.md) · [对应的游戏实机证据](https://github.com/apo-so/ck3-silk-and-silver-toolkit/tree/main/verification)
 
@@ -14,16 +14,22 @@
 | 预览工匠，随后速切 | 当前仍为贸易商，预览加成 +15% → 当前为工匠，经验 21/100 | 预览和生效分开检查。三项声誉事件逐个选择，再跨页确认状态。 |
 | 更改现行驱逐法，定位原案并提前截止日 | [现行法改变，原案仍是依法驱逐](images/law.jpg) → [截止日变为 9 月 16 日](images/deadline.jpg) | 赞成 3、反对 15。这里只模拟截止日，不推算真实投票结果。 |
 
+## 1.21.2 城堡与市场
+
+四组浏览器检查都从威尼斯城堡 III 开始，依次预览 IV、I、II、III。聚落规模基准依次为 +15、+20、+5、+10、+15，控制力基准依次为 +3、+5、+1、+2、+3。预览期间已建等级始终是 III。对照的是原版 00_castle_buildings.txt 和 district_values.txt 中的对应条目。[等级 II 的实际预览](images/preview.jpg)
+
+市场章新增开罗实测结果与撤单限制，四组页面均查到对应文字。可操作练习仍用威尼斯木料。手册中的实机图保留原拍摄版本。
+
 ## 桌面与窄屏
 
 | 浏览器条件 | 视口 | 读回次数 | 复测内容 |
 |---|---|---:|---|
-| 本地 HTTP 站点 | 1920 × 1080 | 15 | 五页、搜索、换章保留、重置 |
-| 断网打开订阅包里的 HTML | 1920 × 1080 | 15 | 同上 |
-| 本地 HTTP 站点 | 390 × 844 | 7 | 城堡预览、木料调入与撤回、庄园花园 |
-| 断网打开订阅包里的 HTML | 390 × 844 | 7 | 同上 |
+| 本地 HTTP 站点 | 1920 × 1080 | 20 | 五页、搜索、换章保留、重置 |
+| 断网打开订阅包里的 HTML | 1920 × 1080 | 20 | 同上 |
+| 本地 HTTP 站点 | 390 × 844 | 12 | 城堡预览、木料调入与撤回、庄园花园 |
+| 断网打开订阅包里的 HTML | 390 × 844 | 12 | 同上 |
 
-这 44 次读回与单文件的 59 项有重复，不合计为独立用例。四次都检查了观窗高度、首屏可见、页面宽度及章节联动，未记录脚本捕获的页面错误。早期版本曾出现窗口压成窄条的问题，所以先量可见高度，再点城堡。单文件脚本另有 1440 × 965 和 390 × 845 两种视口。
+这 64 次读回与单文件的 59 项有重复，不合计为独立用例。四次都检查了观窗高度、首屏可见、页面宽度及章节联动，未记录脚本捕获的页面错误。早期版本曾出现窗口压成窄条的问题，本轮也核对了窗口高度。单文件脚本另有 1440 × 965 和 390 × 845 两种视口。
 
 [桌面初始画面](images/wide-home.jpg) · [窄屏初始画面](images/narrow-home.jpg) · [窄屏建成花园](images/narrow-garden.jpg)
 
@@ -46,9 +52,9 @@
 python build.py --verify --out dist-replay
 python -m pip install playwright==1.62.0
 python -m playwright install chromium
-python verification/offline.py dist-replay/ck3-silk-and-silver-handbook-v1.0.0.html dist-replay/actions
-python -m zipfile -e dist-replay/ck3-silk-and-silver-handbook-v1.0.0-offline.zip dist-replay/offline
-python -m zipfile -e dist-replay/ck3-silk-and-silver-handbook-v1.0.0-web.zip dist-replay/web
+python verification/offline.py dist-replay/ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2.html dist-replay/actions
+python -m zipfile -e dist-replay/ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-offline.zip dist-replay/offline
+python -m zipfile -e dist-replay/ck3-silk-and-silver-handbook-v1.0.0-ck3-1.21.2-web.zip dist-replay/web
 python verification/screens.py dist-replay
 ~~~
 
